@@ -1,5 +1,5 @@
 ::root {
-  --bg-color: var(--color-good-red-50);
+  --bg-color: var(--color-good-red-400);
   --surface: var(--color-balance-light-pink);
   --fg-color: var(--color-balance-black);
   --bg-secondary: var(--color-good-red-400);

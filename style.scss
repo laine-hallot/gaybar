@@ -23,7 +23,7 @@ window.Bar {
   background: var(--bg-color);
   color: var(--fg-color);
   padding: 0px 0px;
-  margin: var(--spacing-small);
+  margin-bottom: var(--spacing-small);
   font-weight: 400;
 
   dropdown button.toggle {

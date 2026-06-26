@@ -27,6 +27,7 @@ watchModeChanged((mode) => {
 });
 
 app.start({
+  instanceName: 'Gar',
   // stupidest possible way to bundle css but it works
   css: [
     colors,
