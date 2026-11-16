@@ -10,6 +10,7 @@
   "dependencies": {
     "@girs/mtk-16": "16.0.0-4.0.0-rc.3",
     "@girs/mtk-17": "17.0.0-4.0.0-rc.3",
+    "@ts-for-gir/cli": "^5.6.0",
     "ags": "file:libs/ags",
     "gnim": "file:libs/gnim",
     "match-discriminated-union": "^1.0.2"

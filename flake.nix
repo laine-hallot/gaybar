@@ -25,7 +25,7 @@
       astalPackages = with ags.packages.${system}; [
         io
         apps
-        astal4 # or astal3 for gtk3
+        astal4
         wireplumber
         bluetooth
         powerprofiles
@@ -42,6 +42,23 @@
         pkgs.libadwaita
         pkgs.libsoup_3
       ];
+
+      # Search path for ts-for-gir
+      girSearchPath = pkgs.lib.makeSearchPath "share" (
+        map pkgs.lib.getDev (
+          [
+            pkgs.glib
+            pkgs.gobject-introspection
+            pkgs.gtk4
+            pkgs.gdk-pixbuf
+            pkgs.graphene
+            pkgs.pango
+            pkgs.harfbuzz
+            pkgs.networkmanager
+          ]
+          ++ extraPackages
+        )
+      );
     in
     {
       packages.${system} = {
@@ -68,7 +85,8 @@
             cp -r --no-preserve=mode,ownership ${ags.packages.${system}.agsFull}/share/ags/js ./libs/ags
             cp -r --no-preserve=mode,ownership ${ags.packages.${system}.agsFull}/share/ags/js/node_modules/gnim ./libs/gnim
 
-            jq -r 'del(.devDependencies)' libs/gnim/package.json > libs/gnim/package.json
+            jq -r 'del(.devDependencies)' libs/gnim/package.json > libs/gnim/package.json.tmp \
+              && mv libs/gnim/package.json.tmp libs/gnim/package.json
           '';
 
           npmDepsFetcherVersion = 2;
@@ -106,7 +124,10 @@
             cp -r --no-preserve=mode,ownership ${ags.packages.x86_64-linux.agsFull.outPath}/share/ags/js ./libs/ags
             cp -r --no-preserve=mode,ownership "${ags.packages.x86_64-linux.agsFull.outPath}/share/ags/js/node_modules/gnim" ./libs/gnim
 
-            jq -r 'del(.devDependencies)' libs/gnim/package.json > libs/gnim/package.json
+            jq -r 'del(.devDependencies)' libs/gnim/package.json > libs/gnim/package.json.tmp \
+              && mv libs/gnim/package.json.tmp libs/gnim/package.json
+
+            export XDG_DATA_DIRS="${girSearchPath}"
 
             just type-gen
             echo "Astal Environment Initialized"

@@ -78,7 +78,7 @@ Because of how `ags` and `gnim` are packaged you need to download the files for 
 ![libs](https://raw.githubusercontent.com/laine-hallot/gaybar/refs/heads/main/docs/public/libs-example.png)
 
 #### Building
-1. Correct some broken deps inside `gnim` `jq -r 'del(.devDependencies)' libs/gnim/package.json > libs/gnim/package.json`
+1. Correct some broken deps inside `gnim` `jq -r 'del(.devDependencies)' libs/gnim/package.json > libs/gnim/package.json.tmp && mv libs/gnim/package.json.tmp libs/gnim/package.json`
 1. `npm i`
 1. `just build`
 
