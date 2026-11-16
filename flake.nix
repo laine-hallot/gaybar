@@ -90,7 +90,7 @@
           '';
 
           npmDepsFetcherVersion = 2;
-          npmDepsHash = "sha256-JzjP3UoAyFKWCdi7p/gcDxCgNckGNvFDmwHAPhWDR5Q=";
+          npmDepsHash = "sha256-qgOt4iEMJDW+jS7K30K2AZfxB0Wjz+OdXU6e1tTwXgM=";
 
           installPhase = ''
             runHook preInstall
