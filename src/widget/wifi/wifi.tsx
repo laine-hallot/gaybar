@@ -51,7 +51,7 @@ export const Wifi = () => {
                   })}.svg`,
                 )}
               />
-              <popover class="styled-popover" hasArrow={false} widthRequest={340} autohide={false}>
+              <popover class="styled-popover" hasArrow={false} widthRequest={340}>
                 <box orientation={Gtk.Orientation.VERTICAL}>
                   <With value={wifiEnabled}>
                     {(wifiEnabled) => (
