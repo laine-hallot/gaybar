@@ -25,6 +25,7 @@ window.Bar {
   padding: 0px 0px;
   margin-bottom: var(--spacing-small);
   font-weight: 400;
+  min-height: 36px;
 
   dropdown button.toggle {
     padding: var(--spacing-small) var(--spacing-normal);
@@ -64,9 +65,14 @@ window.Bar {
   .bar-end {
     padding-right: var(--spacing-large);
 
+  }
+
+  .bar-start,
+  .bar-end {
+
     .widget.widget-menubutton > button,
     .widget .widget-menubutton > button {
-      background: var(--bg-color);
+      background: transparent; //var(--bg-color);
       padding: var(--spacing-extra-small) var(--spacing-small);
       border-radius: 0;
 
@@ -134,8 +140,8 @@ window.Bar {
   }
 
   > centerbox {
-    background: var(--bg-color);
     margin: 0px;
+    min-height: 0;
   }
 
   .hyprland-window {
@@ -159,6 +165,17 @@ window.Bar {
     .hyprland-workspace:last-child {
     }
 
+  }
+
+  .widget.actions {
+    .styled-popover {
+      padding:0;
+      margin:0;
+      .action-button {
+        border-radius: 0;
+        padding: var(--spacing-small) var(--spacing-2xl);
+      }
+    }
   }
 
   .widget.battery {
@@ -203,7 +220,7 @@ window.Bar {
   }
 
   .tray button {
-    background: var(--bg-color);
+    background: transparent;//var(--bg-color);
     padding: var(--spacing-extra-small) var(--spacing-extra-small);
   }
 

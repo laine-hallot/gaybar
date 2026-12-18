@@ -1,9 +1,10 @@
 ::root {
-  --bg-color: var(--color-good-red-400);
-  --surface: var(--color-balance-light-pink);
-  --fg-color: var(--color-balance-black);
+  /*--bg-color: var(--color-gray-950);*/
+  --bg-color: #28202044;
+  --surface: #4a4646bb;
+  --fg-color: var(--color-gray-50);
   --bg-secondary: var(--color-good-red-400);
-  --text-primary: var(--color-balance-black);
+  --text-primary: var(--color-gray-50);
   --text-inverse: var(--color-good-red-50);
   --text-secondary: var(--color-gray-900);
   --accent: var(--color-balance-r1);

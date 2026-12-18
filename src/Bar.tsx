@@ -5,6 +5,7 @@ import { SystemTray } from './widget/tray';
 import { DateTime } from './widget/date-time';
 import { Wifi } from './widget/wifi/wifi';
 import { Audio } from './widget/audio/audio';
+import { Actions } from './widget/actions';
 //import { Mpris } from './widget/mpris';
 
 export default function Bar(gdkmonitor: Gdk.Monitor) {
@@ -21,9 +22,12 @@ export default function Bar(gdkmonitor: Gdk.Monitor) {
       application={app}
     >
       <centerbox cssName="centerbox">
+        <box $type="start" halign={Gtk.Align.END} class="bar-start">
+          <Actions />
+        </box>
         <box $type="end" halign={Gtk.Align.END} class="bar-end">
           <SystemTray />
-          { /* <Mpris /> */}
+          {/* <Mpris /> */}
           <BatteryWidget />
           <Wifi />
           <Audio />

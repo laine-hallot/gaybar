@@ -45,13 +45,19 @@ export const Wifi = () => {
                 $type="svg"
                 class="wifi-icon"
                 file={Gio.File.new_for_path(
-                  `/home/laineh/Projects/astal-bar/icons/hicolor/scalable/actions/${networkIcon({
-                    strength: wifi.strength,
-                    wired: false,
-                  })}.svg`,
+                  `/home/laineh/Projects/astal-bar/icons/hicolor/scalable/actions/${networkIcon(
+                    {
+                      strength: wifi.strength,
+                      wired: false,
+                    },
+                  )}.svg`,
                 )}
               />
-              <popover class="styled-popover" hasArrow={false} widthRequest={340}>
+              <popover
+                class="styled-popover"
+                hasArrow={false}
+                widthRequest={340}
+              >
                 <box orientation={Gtk.Orientation.VERTICAL}>
                   <With value={wifiEnabled}>
                     {(wifiEnabled) => (
@@ -60,12 +66,13 @@ export const Wifi = () => {
                         <NetworkList wifiEnabled={wifiEnabled} wifi={wifi} />
                         <Gtk.Separator />
                         <NetworkSettings />
-                      </box>)}
+                      </box>
+                    )}
                   </With>
                 </box>
               </popover>
             </menubutton>
-          )
+          );
         }}
       </With>
     </box>
@@ -87,9 +94,17 @@ const NetworkSettings = () => {
   }
 
   return (
-    <box class="network-settings" hexpand={true} orientation={Gtk.Orientation.VERTICAL}>
-      <button onClicked={openSettings} halign={Gtk.Align.BASELINE_FILL} hexpand={true}>
-        <label label={"Open Settings"} halign={Gtk.Align.START} />
+    <box
+      class="network-settings"
+      hexpand={true}
+      orientation={Gtk.Orientation.VERTICAL}
+    >
+      <button
+        onClicked={openSettings}
+        halign={Gtk.Align.BASELINE_FILL}
+        hexpand={true}
+      >
+        <label label={'Open Settings'} halign={Gtk.Align.START} />
       </button>
     </box>
   );
